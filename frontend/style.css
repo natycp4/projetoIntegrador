@@ -1,0 +1,192 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  background-color: #eef7ee;
+  color: #333;
+}
+
+/* tela de login */
+.pagina-login {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #b5e7b8;
+  background-size: cover;
+  background-position: center;
+}
+
+.caixa-login {
+  background: #fff;
+  padding: 40px 30px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(46, 125, 50, 0.2);
+  text-align: center;
+  width: 100%;
+  max-width: 380px;
+}
+
+
+.caixa-login h1 { font-size: 22px; margin-bottom: 10px; color: #2e7d32; }
+.caixa-login p { color: #666; font-size: 14px; margin-bottom: 25px; line-height: 1.4; }
+.btn-google {
+  display: block;
+  background-color: #056529;
+  color: white;
+  text-decoration: none;
+  padding: 12px;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: background 0.2s;
+}
+.btn-google:hover { background-color: #043910; }
+
+/* dashboard */
+.pagina-dashboard {
+  min-height: 100vh;
+  background-image:     linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)),url('comida.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+
+.fundo-escuro {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6); z-index: 998; display: none;
+}
+.fundo-escuro.ativo { display: block; }
+
+/* menu da lateral */
+.menu-lateral {
+  position: fixed; top: 0; left: 0; width: 280px; height: 100vh;
+  background-color: #fff; z-index: 999; box-shadow: 2px 0 15px rgba(0,0,0,0.15);
+  transform: translateX(-100%); transition: transform 0.3s ease;
+  display: flex; flex-direction: column;
+}
+.menu-lateral.aberto { transform: translateX(0); }
+.menu-header {
+  background-color: #2e7d32; color: white; padding: 20px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.menu-header h2 { font-size: 18px; }
+.btn-fechar { background: transparent; color: white; border: none; font-size: 18px; cursor: pointer; font-weight: bold; }
+.menu-perfil { padding: 20px; border-bottom: 1px solid #eee; background: #f4faf4; }
+.menu-perfil p { font-size: 12px; color: #666; }
+.menu-perfil strong { display: block; font-size: 16px; margin-bottom: 5px; color: #2e7d32; }
+.tag-perfil {
+  display: inline-block; background: #c8e6c9; color: #1b5e20; padding: 3px 8px;
+  border-radius: 12px; font-size: 11px; text-transform: uppercase; font-weight: bold;
+}
+.menu-links { padding: 20px; flex: 1; display: flex; flex-direction: column; gap: 10px; }
+.menu-links button {
+  background: transparent; border: none; text-align: left; padding: 12px;
+  font-size: 15px; border-radius: 5px; cursor: pointer; color: #333; transition: all 0.2s;
+}
+.menu-links button:hover { background: #e8f5e9; color: #2e7d32; font-weight: bold; }
+.menu-links button#btn-pdf { background: #ff9800; color: white; font-weight: bold; text-align: center; margin-top: 10px; }
+.menu-links button#btn-pdf:hover { background: #f57c00; }
+.menu-footer { padding: 20px; border-top: 1px solid #eee; }
+.btn-sair {
+  width: 100%; padding: 12px; background-color: #ffebee; color: #d32f2f;
+  border: none; border-radius: 5px; cursor: pointer; font-weight: bold; transition: 0.2s;
+}
+.btn-sair:hover { background-color: #d32f2f; color: white; }
+
+/* topo */
+.topo {
+  background: #fff; padding: 15px 20px; display: flex; align-items: center; gap: 15px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 20px;
+  border-radius: 10px;
+}
+.topo h1 { font-size: 20px; color: #2e7d32; }
+.btn-hamburguer { background: transparent; border: none; cursor: pointer; display: flex; flex-direction: column; gap: 5px; }
+.btn-hamburguer .linha { width: 25px; height: 3px; background-color: #2e7d32; border-radius: 2px; }
+
+/* conteudo */
+.conteudo { padding: 0 20px 30px 20px; max-width: 1000px; margin: 0 auto; }
+.aba h2 { font-size: 22px; margin-bottom: 20px; color: #2e7d32; }
+
+/* cards */
+.grid-estatisticas { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 20px; }
+.card {
+  background: #fff; padding: 20px; border-radius: 8px; 
+  box-shadow: 0 4px 12px rgba(46, 125, 50, 0.08);
+  text-align: center; border-top: 4px solid #2e7d32;
+  transition: transform 0.2s;
+}
+.card:hover { transform: translateY(-5px); }
+.card h3 { font-size: 14px; color: #666; margin-bottom: 10px; font-weight: normal; }
+.card p { font-size: 24px; font-weight: bold; color: #2e7d32; }
+
+/* grafico */
+.card-grafico { 
+  background: #fff; padding: 20px; border-radius: 8px; 
+  box-shadow: 0 4px 12px rgba(46, 125, 50, 0.08); 
+  margin-top: 20px; 
+}
+.card-grafico h3 { font-size: 16px; color: #2e7d32; margin-bottom: 20px; }
+
+/* formulario */
+.form-simples { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); margin-bottom: 20px; display: flex; flex-direction: column; gap: 10px; }
+.form-simples h3 { font-size: 16px; color: #2e7d32; margin-bottom: 5px; }
+.form-simples input { padding: 10px; border: 1px solid #c8e6c9; border-radius: 5px; font-family: Arial, sans-serif; background: #f9fdf9; }
+.form-simples input:focus { outline: none; border-color: #2e7d32; }
+
+/* cardapio e reservas */
+.grid-cardapio { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.prato { 
+  background: #fff; padding: 20px; border-radius: 8px; 
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05); 
+  border-top: 4px solid #2e7d32; display: flex; flex-direction: column; 
+}
+.prato h3 { color: #2e7d32; margin-bottom: 10px; font-size: 18px; }
+.prato p { font-size: 14px; color: #555; margin-bottom: 6px; line-height: 1.4; }
+.btn-reservar { margin-top: auto; padding: 10px; background-color: #2e7d32; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; transition: 0.2s; }
+.btn-reservar:hover { background-color: #1b5e20; }
+.btn-excluir-prato { background-color: #ffebee; color: #d32f2f; border: none; padding: 8px; border-radius: 5px; cursor: pointer; margin-top: 10px; font-weight: bold; transition: 0.2s; }
+.btn-excluir-prato:hover { background-color: #d32f2f; color: white; }
+
+.btn-avaliar {
+  margin-top: 10px;
+  padding: 8px;
+  background-color: #ff9800;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.2s;
+}
+.btn-avaliar:hover { background-color: #f57c00; }
+
+.tabela-reservas { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+.tabela-reservas th, .tabela-reservas td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #eee; font-size: 14px; }
+.tabela-reservas th { background-color: #2e7d32; color: white; }
+
+.btn-cancelar { padding: 6px 12px; background-color: #ffebee; color: #d32f2f; border: 1px solid #d32f2f; border-radius: 4px; cursor: pointer; font-size: 12px; transition: 0.2s; }
+.btn-cancelar:hover { background-color: #d32f2f; color: white; }
+
+.btn-editar {
+  padding: 6px 12px;
+  background-color: #e3f2fd;
+  color: #1976d2;
+  border: 1px solid #1976d2;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: 0.2s;
+}
+.btn-editar:hover { background-color: #1976d2; color: white; }
+
+/* responsividade */
+@media (max-width: 600px) {
+  .conteudo { padding: 0 10px 20px 10px; }
+  .caixa-login { margin: 20px; padding: 30px 20px; }
+}

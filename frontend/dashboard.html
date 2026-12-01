@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - Refeitório Acadêmico</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="pagina-dashboard">
+
+  <div id="fundo-escuro" class="fundo-escuro" onclick="fecharMenu()"></div>
+
+  <aside id="menu-lateral" class="menu-lateral">
+    <div class="menu-header">
+      <h2>RU Acadêmico</h2>
+      <button class="btn-fechar" onclick="fecharMenu()">X</button>
+    </div>
+    
+    <div class="menu-perfil">
+      <p>Bem-vindo(a),</p>
+      <strong id="nome-usuario">...</strong>
+      <span id="perfil-usuario" class="tag-perfil">aluno</span>
+    </div>
+
+    <div class="menu-links">
+      <button onclick="mostrarAba('inicio')">Início</button>
+      <button onclick="mostrarAba('cardapio')">Cardápio</button>
+      <button onclick="mostrarAba('reservas')">Minhas Reservas</button>
+      
+      <button id="btn-menu-usuarios" onclick="mostrarAba('usuarios')" style="display: none;">Gerenciar Usuários</button>
+      <button id="btn-pdf" onclick="baixarPDF()" style="display: none;">Baixar Relatório PDF</button>
+    </div>
+
+    <div class="menu-footer">
+      <button onclick="sair()" class="btn-sair">Sair do Sistema</button>
+    </div>
+  </aside>
+
+  <main class="conteudo">
+    <header class="topo">
+      <button class="btn-hamburguer" onclick="abrirMenu()">
+        <div class="linha"></div>
+        <div class="linha"></div>
+        <div class="linha"></div>
+      </button>
+      <h1>Painel do Refeitório</h1>
+    </header>
+
+    <section id="aba-inicio" class="aba">
+      <div class="grid-estatisticas">
+        <div class="card">
+          <h3>Total de Refeições</h3>
+          <p id="stat-refeicoes">...</p>
+        </div>
+        <div class="card">
+          <h3>Saldo no RU</h3>
+          <p id="saldo-usuario">...</p>
+        </div>
+        <div class="card" onclick="verAvaliacoes()" style="cursor: pointer;" title="Clique para ver as avaliações">
+          <h3>Taxa de Satisfação</h3>
+          <p id="stat-satisfacao">...</p>
+        </div>
+        <div class="card">
+          <h3>Prato do Dia</h3>
+          <p id="stat-prato" style="font-size: 16px;">...</p>
+        </div>
+      </div>
+
+      <div class="card-grafico">
+        <h3>Consumo Semanal (Reservas)</h3>
+        <canvas id="meuGrafico"></canvas>
+      </div>
+    </section>
+
+    <section id="aba-cardapio" class="aba" style="display: none;">
+      <h2>Cardápio da Semana</h2>
+      
+      <div id="form-novo-prato" class="form-simples" style="display: none;">
+        <h3>Adicionar Novo Prato</h3>
+        <input type="date" id="novo-data" required>
+        <input type="text" id="novo-prato" placeholder="Prato do dia" required>
+        <input type="text" id="novo-acomp" placeholder="Acompanhamento">
+        <input type="text" id="novo-sobre" placeholder="Sobremesa" required>
+        <input type="text" id="novo-bebida" placeholder="Bebida">
+        <input type="text" id="novo-tags" placeholder="Alérgicos (ex: Contém glúten)">
+        <button onclick="cadastrarPrato()" class="btn-reservar" style="width: 100%; margin-top: 10px;">Salvar Prato</button>
+      </div>
+
+      <div id="lista-cardapio" class="grid-cardapio">
+        <p>Carregando...</p>
+      </div>
+    </section>
+
+    <section id="aba-reservas" class="aba" style="display: none;">
+      <h2>Minhas Reservas</h2>
+      <div id="lista-reservas">
+        <p>Carregando...</p>
+      </div>
+    </section>
+
+    <section id="aba-usuarios" class="aba" style="display: none;">
+      <h2>Gerenciar Usuários</h2>
+      <div id="lista-usuarios">
+        <p>Carregando...</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
